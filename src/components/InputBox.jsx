@@ -1,0 +1,59 @@
+import React,{useId} from 'react'
+
+function InputBox({
+    label,
+    amount,
+    amountchange,
+    selectcurrency="inr",
+    currencychange,
+    currencyoption=[],
+    amountdisable=false,
+    currencydisable=false,
+
+
+    
+    className = "",
+}) {
+   const amountInputid =useId()
+
+    return (
+        <div className={`bg-white p-3 rounded-lg text-sm flex ${className}`}>
+            <div className="w-1/2">
+                <label htmlFor={amountInputid} className="text-black/40 mb-2 inline-block">
+                    {label}
+                </label>
+                <input
+                    id={amountInputid}
+                    className="outline-none w-full bg-gray-100 py-1.5 rounded-xs"
+                    type="number"
+                    placeholder="Amount"
+                    disabled={amountdisable}
+                    value={amount}
+                    onChange={(e) => amountchange && amountchange(Number(e.target.value))}
+                />
+            </div>
+            <div className="w-1/2 flex flex-wrap justify-end text-right">
+                <p className="text-black/40 mb-2 w-full">Currency Type</p>
+                <select
+                    className="rounded-lg px-1 py-1 bg-gray-100 cursor-pointer outline-none"
+                    value={selectcurrency}
+                    disabled={currencydisable}
+                    onChange={(e)=> currencychange && currencychange(e.target.value)}
+                >
+                    
+                        {currencyoption.map((Currency)=>(
+                            <option key={Currency} value={Currency}>
+                            {Currency}
+                        </option>
+                        ))}
+                
+                </select>
+            </div>
+        </div>
+    );
+}
+
+export default InputBox;
+
+
+
